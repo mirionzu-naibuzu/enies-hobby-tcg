@@ -100,10 +100,10 @@ export default function Sidebar() {
 
   const menuItems = [
     { icon: User,        label: "Sign In",  action: () => { setShowAuth(true); }, show: !authLoading && !user },
-    { icon: LayoutDashboard, label: "Dashboard", action: () => router.push("/dashboard"), show: true },
-    { icon: LayoutGrid,  label: "Browse",   action: () => router.push("/browse"),   show: true },
-    { icon: BookOpen,    label: "Binder",   action: () => router.push("/binder"),   show: true },
-    { icon: DonIcon,     label: "DON!!",    action: () => router.push("/don"),       show: true },
+    { icon: LayoutDashboard, label: "Dashboard", action: () => router.push("/dashboard"), show: true, path: "/dashboard" },
+    { icon: LayoutGrid,  label: "Browse",   action: () => router.push("/browse"),   show: true, path: "/browse" },
+    { icon: BookOpen,    label: "Binder",   action: () => router.push("/binder"),   show: true, path: "/binder" },
+    { icon: DonIcon,     label: "DON!!",    action: () => router.push("/don"),       show: true, path: "/don" },
   ];
 
   const FEEDBACK_CATEGORIES = [
@@ -328,14 +328,28 @@ export default function Sidebar() {
             {menuItems.map((item) => {
               if (item.show === false) return null;
               const Icon = item.icon;
+              // Also match sub-pages, such as /binder/something
+              const isActive = !!item.path && (pathname === item.path || pathname.startsWith(`${item.path}/`));
 
               return (
                 <button
                   key={item.label}
                   onClick={item.action}
                   title={expanded ? undefined : item.label}
-                  className="sidebar-nav-btn w-full min-h-11 p-0 bg-transparent border-0 cursor-pointer flex items-center text-text-primary hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left shrink-0"
+                  aria-current={isActive ? "page" : undefined}
+                  className={`sidebar-nav-btn relative isolate w-full min-h-11 p-0 bg-transparent border-0 cursor-pointer flex items-center transition-colors text-left shrink-0 ${
+                    isActive
+                      ? "text-bg-primary"
+                      : "text-text-primary hover:bg-black/5 dark:hover:bg-white/5"
+                  }`}
                 >
+                  {isActive && (
+                    <span
+                      className={`absolute inset-y-0 left-2.5 -z-10 rounded-lg bg-text-tertiary ${
+                        expanded ? "w-[calc(100%-20px)]" : "w-12.5"
+                      }`}
+                    />
+                  )}
                   <div className="sidebar-icon-wrap w-17.5 h-11 flex items-center justify-center shrink-0">
                     <Icon size={20} />
                   </div>
