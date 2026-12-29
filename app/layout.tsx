@@ -27,6 +27,11 @@ const impact = localFont({
 export const metadata: Metadata = {
   title: "Enies Hobby TCG",
   description: "Browse One Piece TCG cards",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Enies Hobby TCG",
+  },
 };
 
 export default function RootLayout({
