@@ -3,6 +3,7 @@ import { DM_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { ThemeColorSync } from "@/components/ThemeColorSync";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -59,6 +60,7 @@ export default function RootLayout({
             "fishman-dark",
           ]}
         >
+        <ThemeColorSync />
           {children}
         </ThemeProvider>
       </body>
