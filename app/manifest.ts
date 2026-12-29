@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Enies Hobby TCG',
     description: 'Browse One Piece TCG cards',
     start_url: '/',
-    display: 'standalone',
+    display: 'fullscreen',
     background_color: '#111827',
     theme_color: '#111827',
     icons: [
